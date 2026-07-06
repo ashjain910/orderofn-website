@@ -3,10 +3,10 @@ import axios from 'axios';
 // const BASE_URL = 'https://script.google.com/macros/s/AKfycbx4LpNMAdvEfxlPNtJkBcrHK6i2Mtd6ilv2GWNZx4eoDd1QeaDvekUSHnU0Wks5CIsK/exec';
 
 // OrderofN API URL
-const BASE_URL = 'https://script.google.com/macros/s/AKfycbx4LpNMAdvEfxlPNtJkBcrHK6i2Mtd6ilv2GWNZx4eoDd1QeaDvekUSHnU0Wks5CIsK/exec';
+const BASE_URL = 'https://script.google.com/macros/s/AKfycbwWjs2ISgepRmOm-DUCsK7YJ3Pcm0yuVq_VnKHoRiK2gz9j2MRSZWixwnJowgyCKwm3/exec';
 
 // Local API URL for testing
-// const BASE_URL = 'https://script.google.com/macros/s/AKfycby3aENJorby8T70bJfexiRYeHspMREgiNo3WaXKXVmv7PzFtIZk15Ep6R0mMF72ciqj/exec';
+// const BASE_URL = 'https://script.google.com/macros/s/AKfycbybzBclFawL_MuDu6LHSxGuFKYiVcfhVYASfxD5duMw9g9AWhWLehtFf00mv89dtIEK/exec';
 // Helper function to get auth details from localStorage
 export const getAuth = () => {
   const raw = localStorage.getItem('auth');
@@ -354,7 +354,7 @@ export async function fetchNotices() {
   return response.data;
 }
 
-export async function fetchPayslipPdf(username, financialYear, userKey) {
+export async function fetchPayslipPdf({ username, financialYear, month, year, userKey }) {
   const auth = getAuth();
   if (!auth || !auth.token || !auth.username) {
     alert('Unauthorized user');
@@ -365,6 +365,8 @@ export async function fetchPayslipPdf(username, financialYear, userKey) {
     action: 'getPayslipPdf',
     username,
     financialYear,
+    month,
+    year,
     userKey,
   });
   params.append('authCheck', JSON.stringify(auth));
@@ -373,11 +375,12 @@ export async function fetchPayslipPdf(username, financialYear, userKey) {
   return response.data;
 }
 
-export async function getPayslipForUser(username, financialYear) {
+export async function getPayslipForUser(username, financialYear, month) {
   const params = new URLSearchParams({
     action: 'getPayslipForUser',
     username,
     financialYear,
+    month,
   });
   params.append('authCheck', JSON.stringify(getAuth()));
   const response = await axios.get(`${BASE_URL}?${params}`);
@@ -385,7 +388,7 @@ export async function getPayslipForUser(username, financialYear) {
   return response.data;
 }
 
-export async function updatePayslipForUser(data) {
+export async function updatePayslipForUser(data) {  
   const params = new URLSearchParams({
     action: 'updatePayslipForUser',
     ...data, // data must include username, financialYear, and all fields below
@@ -401,25 +404,6 @@ export async function getAllUsers() {
   const response = await axios.get(`${BASE_URL}?${params}`);
   if (handleUnauthorized(response)) return { success: false, error: 'Unauthorized' };
   return response.data;
-}
-
-export async function updatePayslipHeader(username, month, year, financialYear) {
-  const auth = getAuth();
-  if (!auth || !auth.token || !auth.username) {
-    alert('Unauthorized user');
-    return { success: false, error: 'Unauthorized' };
-  }
-
-  const params = new URLSearchParams({
-    action: 'updatePayslipHeader',
-    username,
-    month,
-    year,
-    financialYear,
-  });
-  params.append('authCheck', JSON.stringify(auth));
-  const response = await fetch(`${BASE_URL}?${params}`);
-  return response.json();
 }
 
 export async function fetchAllUsers() {

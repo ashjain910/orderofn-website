@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { fetchPayslipPdf, updatePayslipHeader } from '../api/googleScriptApi';
+import { fetchPayslipPdf } from '../api/googleScriptApi';
 import { PDFDocument } from 'pdf-lib';
 
 const PayslipPage = () => {
@@ -26,8 +26,13 @@ const PayslipPage = () => {
   const handleDownload = async (month, year, idx) => {
     setLoadingIdx(idx); setError('');
     try {
-      await updatePayslipHeader(auth?.username, month, year, selectedFY);
-      const res = await fetchPayslipPdf(auth?.username, selectedFY, auth?.token);
+      const res = await fetchPayslipPdf({
+        username: auth?.username,
+        financialYear: selectedFY,
+        month,
+        year,
+        userKey: auth?.token,
+      });
       if (res.success && res.filedata) {
         const pdfBytes = Uint8Array.from(atob(res.filedata), c => c.charCodeAt(0));
         const pdfDoc = await PDFDocument.load(pdfBytes);

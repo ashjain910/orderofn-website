@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/emp-portal/static/css/main.92c8931e.css",
-    "main.js": "/emp-portal/static/js/main.bb97aaf8.js",
+    "main.js": "/emp-portal/static/js/main.c8ef9187.js",
     "static/media/company-logo-white.png": "/emp-portal/static/media/company-logo-white.98b8444cf5467f79e2a7.png",
     "static/media/company-logo.png": "/emp-portal/static/media/company-logo.859555741271f1bccbab.png",
     "index.html": "/emp-portal/index.html",
     "main.92c8931e.css.map": "/emp-portal/static/css/main.92c8931e.css.map",
-    "main.bb97aaf8.js.map": "/emp-portal/static/js/main.bb97aaf8.js.map"
+    "main.c8ef9187.js.map": "/emp-portal/static/js/main.c8ef9187.js.map"
   },
   "entrypoints": [
     "static/css/main.92c8931e.css",
-    "static/js/main.bb97aaf8.js"
+    "static/js/main.c8ef9187.js"
   ]
 }

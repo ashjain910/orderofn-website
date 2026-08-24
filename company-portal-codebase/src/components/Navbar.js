@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { fetchUserDetails } from '../api/googleScriptApi';
 
 const roleLinks = {
   admin: [
@@ -31,6 +32,15 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const auth     = JSON.parse(localStorage.getItem('auth'));
+  const [empCode, setEmpCode] = useState('');
+
+  useEffect(() => {
+    if (auth?.role === 'user' && auth?.username) {
+      fetchUserDetails(auth.username).then(res => {
+        if (res.success && res.data?.emp_code) setEmpCode(res.data.emp_code);
+      });
+    }
+  }, [auth?.username, auth?.role]);
 
   const handleLogout = () => { localStorage.removeItem('auth'); navigate('/login'); };
   const isActive     = (to) => location.pathname === to;
@@ -69,16 +79,31 @@ const Navbar = () => {
         flexWrap:    'wrap',
       }}>
 
-        {/* ── FAR LEFT: logo only ── */}
+        {/* ── FAR LEFT: logo (+ EMP code for users) ── */}
         <Link
           to={auth?.role === 'admin' ? '/admin' : '/'}
-          style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}
+          style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10 }}
         >
           <img
             src={require('../images/company-logo-white.png')}
             alt="Company Logo"
             style={{ maxHeight: 40, width: 'auto' }}
           />
+          {auth?.role === 'user' && empCode && (
+            <span style={{
+              background:   'rgba(255,255,255,0.15)',
+              border:       '1px solid rgba(255,255,255,0.25)',
+              borderRadius: 20,
+              padding:      '3px 12px',
+              fontSize:     '0.78rem',
+              fontWeight:   600,
+              color:        '#fff',
+              letterSpacing: '0.3px',
+              whiteSpace:   'nowrap',
+            }}>
+              {empCode}
+            </span>
+          )}
         </Link>
 
         {/* ── SPACER — pushes everything to the right ── */}

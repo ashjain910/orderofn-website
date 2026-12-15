@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/donto/donto-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Donto" />
+    <title>Donto.in</title>
+    <script>
+      // GitHub Pages refresh support (orderofn.com/donto): the site's root 404.html
+      // sends /donto/Some/Page to /donto/?/Some/Page. Put the real path back
+      // before the app starts. Does nothing in dev or in the Android app.
+      (function (l) {
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) { return s.replace(/~and~/g, "&"); })
+            .join("?");
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/donto/assets/index-96f421ab.js"></script>
+    <link rel="modulepreload" crossorigin href="/donto/assets/@babel-fdb1d3ba.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-a01d3528.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/scheduler-765c72db.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-dom-0634f932.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@remix-run-2303d68e.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-router-2d9d2367.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-router-dom-5e7a2525.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/tslib-06c6aac0.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@smithy-bb96bcf2.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@aws-crypto-6754bc6c.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/js-cookie-edb2da2a.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/rxjs-661e794f.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/graphql-d4b39b78.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/crc-32-62253149.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/uuid-11097a38.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@aws-amplify-276d7fbb.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/clsx-0839fdbe.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/dom-helpers-9a525042.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-transition-group-bdaa5a44.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/prop-types-beb42bf9.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/reselect-cb7e52fa.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/use-sync-external-store-aa92b18f.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/hoist-non-react-statics-3f8ebaa8.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/stylis-79144faa.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@emotion-86bbed39.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-is-1f97129c.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@popperjs-f3391c26.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/dayjs-e6199d9c.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@mui-ad305e63.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/aws-amplify-b4b2ac0d.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/sweetalert2-2fce55bf.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@capacitor-74e39623.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@react-google-maps-896104e3.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/date-fns-66ee9ebe.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/lodash-43b2ed30.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/fast-equals-95f4d3eb.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-smooth-f3f9e05b.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/tiny-invariant-dd7d57d2.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-path-41c4cb36.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-shape-9e788a4f.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/internmap-7949acc8.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-array-7d9b19f9.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-time-9ce187c0.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-time-format-aa787c71.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-color-6502c434.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-interpolate-8fa1f6ff.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-format-27b0796a.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/d3-scale-d5e3d358.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/victory-vendor-8ce8019c.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/decimal.js-light-6fe16ef2.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/recharts-scale-170b47f7.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/eventemitter3-3d48cc6d.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/recharts-ea940496.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/redux-e93757a8.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/react-redux-381799f7.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/css-box-model-5383974c.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/raf-schd-5404ed65.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@hello-pangea-859f20a4.js">
+    <link rel="modulepreload" crossorigin href="/donto/assets/@tanstack-43a5c316.js">
+    <link rel="stylesheet" href="/donto/assets/index-8ee4e4d8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  </body>
+</html>

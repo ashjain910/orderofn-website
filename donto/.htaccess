@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteBase /donto/
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /donto/index.html [L]
